@@ -448,7 +448,7 @@ details.form-panel .form-body { padding: 16px 22px 18px; }
 .theme-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
 .theme-card.active { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
 .theme-body { padding: 14px 18px 18px; }
-.theme-body form { margin-top: 12px; }
+.theme-body form, .theme-action { margin-top: 12px; }
 .theme-title { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .theme-title h3 { margin: 0; }
 .swatches { display: flex; gap: 6px; margin-top: 10px; }

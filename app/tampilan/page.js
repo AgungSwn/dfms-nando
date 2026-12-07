@@ -1,7 +1,7 @@
 import { getTheme } from '@/lib/session';
 import { THEMES } from '@/lib/themes';
 import { PageHeader } from '@/components/ui';
-import { setTheme } from '@/app/actions';
+import { ThemeButton } from '@/components/ThemeSwitcher';
 
 export default async function Tampilan() {
   const current = await getTheme();
@@ -50,11 +50,9 @@ export default async function Tampilan() {
                 ))}
               </div>
               {t.key !== current ? (
-                <form action={setTheme}>
-                  <input type="hidden" name="theme" value={t.key} />
-                  <input type="hidden" name="back" value="/tampilan" />
-                  <button className="btn small" type="submit">Pakai tema ini</button>
-                </form>
+                <div className="theme-action">
+                  <ThemeButton themeKey={t.key} />
+                </div>
               ) : null}
             </div>
           </div>

@@ -1,19 +1,31 @@
 'use client';
 
-import { usePathname } from 'next/navigation';
-import { setTheme } from '@/app/actions';
+import { useRouter } from 'next/navigation';
+import { useTransition } from 'react';
+
+const THEME_COOKIE = 'kl_theme';
+
+// Terapkan tema langsung di browser (tanpa menunggu server), simpan di cookie,
+// lalu segarkan komponen server agar label "Dipakai" dan pilihan ikut berubah.
+export function applyTheme(key) {
+  document.cookie = `${THEME_COOKIE}=${encodeURIComponent(key)}; path=/; max-age=31536000; samesite=lax`;
+  document.documentElement.setAttribute('data-theme', key);
+}
 
 export default function ThemeSwitcher({ theme, themes, idSuffix = '' }) {
-  const path = usePathname();
+  const router = useRouter();
+  const [, startTransition] = useTransition();
   return (
-    <form action={setTheme} className="role-switcher">
-      <input type="hidden" name="back" value={path} />
+    <div className="role-switcher">
       <label htmlFor={`theme${idSuffix}`}>Tema</label>
       <select
         id={`theme${idSuffix}`}
         name="theme"
         defaultValue={theme}
-        onChange={(e) => e.currentTarget.form.requestSubmit()}
+        onChange={(e) => {
+          applyTheme(e.currentTarget.value);
+          startTransition(() => router.refresh());
+        }}
       >
         {themes.map((t) => (
           <option key={t.key} value={t.key}>
@@ -21,9 +33,24 @@ export default function ThemeSwitcher({ theme, themes, idSuffix = '' }) {
           </option>
         ))}
       </select>
-      <noscript>
-        <button type="submit">Ganti</button>
-      </noscript>
-    </form>
+    </div>
+  );
+}
+
+export function ThemeButton({ themeKey, label = 'Pakai tema ini' }) {
+  const router = useRouter();
+  const [pending, startTransition] = useTransition();
+  return (
+    <button
+      type="button"
+      className="btn small"
+      disabled={pending}
+      onClick={() => {
+        applyTheme(themeKey);
+        startTransition(() => router.refresh());
+      }}
+    >
+      {pending ? 'Menerapkan…' : label}
+    </button>
   );
 }

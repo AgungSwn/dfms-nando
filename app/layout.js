@@ -59,7 +59,7 @@ export default async function RootLayout({ children }) {
             </div>
             <Nav items={nav} />
             <div className="drawer-controls">
-              <ThemeSwitcher theme={theme} themes={themes} idSuffix="-m" />
+              <ThemeSwitcher key={`m-${theme}`} theme={theme} themes={themes} idSuffix="-m" />
               <RoleSwitcher role={role} roles={roles} idSuffix="-m" />
             </div>
             <div className="sidebar-foot">
@@ -81,7 +81,7 @@ export default async function RootLayout({ children }) {
                 </span>
               </div>
               <div className="topbar-controls">
-                <ThemeSwitcher theme={theme} themes={themes} />
+                <ThemeSwitcher key={`d-${theme}`} theme={theme} themes={themes} />
                 <RoleSwitcher role={role} roles={roles} />
               </div>
             </header>
