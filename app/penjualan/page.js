@@ -45,7 +45,7 @@ export default async function Penjualan({ searchParams }) {
 
   return (
     <>
-      <PageHeader title="Penjualan & Kavling" subtitle={`${active.name} · ${active.location}`} />
+      <PageHeader title="Penjualan & Kavling" subtitle={[active.name, active.location].filter(Boolean).join(' · ')} />
       <Flash sp={sp} />
 
       <div className="filters">

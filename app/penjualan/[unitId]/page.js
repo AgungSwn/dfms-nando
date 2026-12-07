@@ -178,7 +178,7 @@ export default async function KartuKavling({ params, searchParams }) {
                       </select>
                     </div>
                     <div className="field">
-                      <label htmlFor="amount">Nominal (Rp)</label>
+                      <label htmlFor="amount">Nominal</label>
                       <input id="amount" name="amount" inputMode="numeric" placeholder="contoh 25000000" required />
                     </div>
                     <div className="field">

@@ -3,14 +3,14 @@
 import { usePathname } from 'next/navigation';
 import { setTheme } from '@/app/actions';
 
-export default function ThemeSwitcher({ theme, themes }) {
+export default function ThemeSwitcher({ theme, themes, idSuffix = '' }) {
   const path = usePathname();
   return (
     <form action={setTheme} className="role-switcher">
       <input type="hidden" name="back" value={path} />
-      <label htmlFor="theme">Tema</label>
+      <label htmlFor={`theme${idSuffix}`}>Tema</label>
       <select
-        id="theme"
+        id={`theme${idSuffix}`}
         name="theme"
         defaultValue={theme}
         onChange={(e) => e.currentTarget.form.requestSubmit()}

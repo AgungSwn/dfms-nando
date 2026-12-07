@@ -19,7 +19,7 @@ components/          komponen UI
 lib/                 koneksi database, peran & hak akses, format angka/tanggal
 db/01_schema_fase1.sql        skema Fase 1 (24 tabel, view laporan, trigger)
 db/02_workflow_functions.sql  fungsi alur kerja yang dipanggil aplikasi
-db/03_demo_seed.sql           data demo PT Griya Mandiri Sejahtera (fiktif)
+db/03_demo_seed.sql           data demo PT. Kediri Land (angka fiktif)
 ```
 
 ## Alur transaksi

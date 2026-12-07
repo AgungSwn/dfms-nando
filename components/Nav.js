@@ -20,7 +20,15 @@ export default function Nav({ items }) {
       {items.map((it) => {
         const active = it.href === '/' ? path === '/' : path.startsWith(it.href);
         return (
-          <Link key={it.href} href={it.href} className={active ? 'nav-link active' : 'nav-link'}>
+          <Link
+            key={it.href}
+            href={it.href}
+            className={active ? 'nav-link active' : 'nav-link'}
+            onClick={() => {
+              const t = document.getElementById('nav-toggle');
+              if (t) t.checked = false;
+            }}
+          >
             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.7"
               strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d={ICONS[it.href]} />

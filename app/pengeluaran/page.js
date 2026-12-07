@@ -126,7 +126,7 @@ export default async function Pengeluaran({ searchParams }) {
                   </select>
                 </div>
                 <div className="field">
-                  <label htmlFor="amount">Nominal (Rp)</label>
+                  <label htmlFor="amount">Nominal</label>
                   <input id="amount" name="amount" inputMode="numeric" placeholder="contoh 18500000" required />
                 </div>
                 <div className="field">

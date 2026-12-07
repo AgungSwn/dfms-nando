@@ -1,6 +1,6 @@
 -- =====================================================================
 -- DFMS — Data demo (fiktif) untuk penawaran
--- PT Griya Mandiri Sejahtera: 2 proyek, 60 kavling, Sep–7 Des 2026
+-- PT. Kediri Land: 2 proyek, 60 kavling, Sep–7 Des 2026
 -- Jalankan sekali pada database yang sudah berisi skema Fase 1.
 -- =====================================================================
 
@@ -82,7 +82,7 @@ BEGIN
   PERFORM setseed(0.42);
 
   INSERT INTO companies(name, npwp, address)
-  VALUES ('PT Griya Mandiri Sejahtera (Demo)', '00.000.000.0-000.000', 'Jl. Contoh Raya No. 1, Malang')
+  VALUES ('PT. Kediri Land', '00.000.000.0-000.000', 'Jl. Contoh Raya No. 1, Malang')
   RETURNING id INTO c;
 
   INSERT INTO app_users(id, email, full_name) VALUES
@@ -132,9 +132,9 @@ BEGIN
 
   -- Proyek, blok, tipe, kavling
   INSERT INTO projects(company_id, code, name, location, shared_cost_basis)
-  VALUES (c,'KDL','Kediri Land','Lawang, Kab. Malang','jumlah_unit') RETURNING id INTO p1;
+  VALUES (c,'EMT','Emirates Townhouse',NULL,'jumlah_unit') RETURNING id INTO p1;
   INSERT INTO projects(company_id, code, name, location, shared_cost_basis)
-  VALUES (c,'TSR','Taman Sentosa Residence','Singosari, Kab. Malang','luas_tanah') RETURNING id INTO p2;
+  VALUES (c,'PJM','PJM Madureso',NULL,'luas_tanah') RETURNING id INTO p2;
   INSERT INTO blocks(project_id, code) VALUES (p1,'A') RETURNING id INTO bA;
   INSERT INTO blocks(project_id, code) VALUES (p1,'B') RETURNING id INTO bB;
   INSERT INTO blocks(project_id, code) VALUES (p2,'C') RETURNING id INTO bC;
@@ -177,7 +177,7 @@ BEGIN
     (c,'Biro Jasa Notaris dan Perizinan','0341-000007'), (c,'Percetakan Kreasi','0341-000008'),
     (c,'Toko ATK Sejahtera','0341-000009');
 
-  -- ===== Proyek 1: Kediri Land (subsidi, KPR) =====
+  -- ===== Proyek 1: Emirates Townhouse (subsidi, KPR) =====
   FOR u IN SELECT row_number() OVER (ORDER BY unit_no)::int AS idx, id, unit_no
            FROM units WHERE project_id = p1 ORDER BY unit_no LOOP
     fin := NULL;
@@ -234,7 +234,7 @@ BEGIN
     END IF;
   END LOOP;
 
-  -- ===== Proyek 2: Taman Sentosa Residence (komersial) =====
+  -- ===== Proyek 2: PJM Madureso (komersial) =====
   k := 0;
   FOR u IN SELECT row_number() OVER (ORDER BY unit_no)::int AS idx, id, unit_no, list_price
            FROM units WHERE project_id = p2 ORDER BY unit_no LOOP
@@ -320,18 +320,18 @@ BEGIN
   END LOOP;
 
   -- ===== Biaya bersama proyek =====
-  PERFORM demo_expense(c,'2026-09-08','Biro Jasa Notaris dan Perizinan',ca_bri,'Pengurusan PBG dan pemecahan sertifikat KDL','proyek',p1,NULL,'Perizinan dan sertifikat',35000000,'diposting');
-  PERFORM demo_expense(c,'2026-09-15','CV Aspal Prima',ca_bri,'Jalan lingkungan dan saluran tahap 1 KDL','proyek',p1,NULL,'Jalan dan drainase',70000000,'diposting');
-  PERFORM demo_expense(c,'2026-10-10','CV Mitra Instalasi',ca_bri,'Jaringan listrik dan air bersih KDL','proyek',p1,NULL,'Jaringan listrik dan air',85000000,'diposting');
-  PERFORM demo_expense(c,'2026-10-20','CV Aspal Prima',ca_bri,'Jalan lingkungan dan saluran tahap 2 KDL','proyek',p1,NULL,'Jalan dan drainase',70000000,'diposting');
-  PERFORM demo_expense(c,'2026-11-15','TB Sumber Rejeki',ca_bri,'Taman bermain dan pos jaga KDL','proyek',p1,NULL,'Fasilitas umum',40000000,'diposting');
-  PERFORM demo_expense(c,'2026-11-25','CV Aspal Prima',ca_bri,'Jalan lingkungan dan saluran tahap 3 KDL','proyek',p1,NULL,'Jalan dan drainase',70000000,'diposting');
-  PERFORM demo_expense(c,'2026-12-07','CV Aspal Prima',ca_bri,'Pengaspalan jalan utama KDL (menunggu persetujuan)','proyek',p1,NULL,'Jalan dan drainase',48500000,'draft');
-  PERFORM demo_expense(c,'2026-09-12','Biro Jasa Notaris dan Perizinan',ca_bri,'Pengurusan PBG dan pemecahan sertifikat TSR','proyek',p2,NULL,'Perizinan dan sertifikat',30000000,'diposting');
-  PERFORM demo_expense(c,'2026-09-25','CV Aspal Prima',ca_bri,'Jalan paving dan saluran TSR tahap 1','proyek',p2,NULL,'Jalan dan drainase',75000000,'diposting');
-  PERFORM demo_expense(c,'2026-10-28','CV Mitra Instalasi',ca_bri,'Jaringan listrik bawah tanah dan air TSR','proyek',p2,NULL,'Jaringan listrik dan air',60000000,'diposting');
-  PERFORM demo_expense(c,'2026-11-18','CV Aspal Prima',ca_bri,'Jalan paving dan saluran TSR tahap 2','proyek',p2,NULL,'Jalan dan drainase',75000000,'diposting');
-  PERFORM demo_expense(c,'2026-11-30','TB Sumber Rejeki',ca_bri,'Taman dan gerbang TSR','proyek',p2,NULL,'Fasilitas umum',25000000,'diposting');
+  PERFORM demo_expense(c,'2026-09-08','Biro Jasa Notaris dan Perizinan',ca_bri,'Pengurusan PBG dan pemecahan sertifikat EMT','proyek',p1,NULL,'Perizinan dan sertifikat',35000000,'diposting');
+  PERFORM demo_expense(c,'2026-09-15','CV Aspal Prima',ca_bri,'Jalan lingkungan dan saluran tahap 1 EMT','proyek',p1,NULL,'Jalan dan drainase',70000000,'diposting');
+  PERFORM demo_expense(c,'2026-10-10','CV Mitra Instalasi',ca_bri,'Jaringan listrik dan air bersih EMT','proyek',p1,NULL,'Jaringan listrik dan air',85000000,'diposting');
+  PERFORM demo_expense(c,'2026-10-20','CV Aspal Prima',ca_bri,'Jalan lingkungan dan saluran tahap 2 EMT','proyek',p1,NULL,'Jalan dan drainase',70000000,'diposting');
+  PERFORM demo_expense(c,'2026-11-15','TB Sumber Rejeki',ca_bri,'Taman bermain dan pos jaga EMT','proyek',p1,NULL,'Fasilitas umum',40000000,'diposting');
+  PERFORM demo_expense(c,'2026-11-25','CV Aspal Prima',ca_bri,'Jalan lingkungan dan saluran tahap 3 EMT','proyek',p1,NULL,'Jalan dan drainase',70000000,'diposting');
+  PERFORM demo_expense(c,'2026-12-07','CV Aspal Prima',ca_bri,'Pengaspalan jalan utama EMT (menunggu persetujuan)','proyek',p1,NULL,'Jalan dan drainase',48500000,'draft');
+  PERFORM demo_expense(c,'2026-09-12','Biro Jasa Notaris dan Perizinan',ca_bri,'Pengurusan PBG dan pemecahan sertifikat PJM','proyek',p2,NULL,'Perizinan dan sertifikat',30000000,'diposting');
+  PERFORM demo_expense(c,'2026-09-25','CV Aspal Prima',ca_bri,'Jalan paving dan saluran PJM tahap 1','proyek',p2,NULL,'Jalan dan drainase',75000000,'diposting');
+  PERFORM demo_expense(c,'2026-10-28','CV Mitra Instalasi',ca_bri,'Jaringan listrik bawah tanah dan air PJM','proyek',p2,NULL,'Jaringan listrik dan air',60000000,'diposting');
+  PERFORM demo_expense(c,'2026-11-18','CV Aspal Prima',ca_bri,'Jalan paving dan saluran PJM tahap 2','proyek',p2,NULL,'Jalan dan drainase',75000000,'diposting');
+  PERFORM demo_expense(c,'2026-11-30','TB Sumber Rejeki',ca_bri,'Taman dan gerbang PJM','proyek',p2,NULL,'Fasilitas umum',25000000,'diposting');
   PERFORM demo_expense(c,'2026-12-06','TB Sumber Rejeki',ca_bri,'Material finishing C-05 dan C-06 (menunggu persetujuan)','proyek',p2,NULL,'Fasilitas umum',12750000,'draft');
 
   -- ===== Biaya kantor =====
@@ -353,7 +353,7 @@ END $$;
 -- ---------- 2. Transfer, nomor dokumen, mutasi kas, jurnal ----------
 DO $$
 DECLARE
-  c uuid := (SELECT id FROM companies WHERE name LIKE 'PT Griya Mandiri Sejahtera%');
+  c uuid := (SELECT id FROM companies WHERE name LIKE 'PT. Kediri Land%');
   ca_kas uuid; ca_bri uuid; ca_btn uuid; a_kas uuid; a_bri uuid; a_btn uuid;
   d date; amt numeric; moved numeric := 0; t uuid;
   ev record; r record; l jsonb; tot numeric; recv numeric; dcost numeric; shared numeric; land numeric;
@@ -402,8 +402,8 @@ BEGIN
   PERFORM demo_journal(c, '2026-09-01', 'saldo_awal', NULL, 'Saldo awal per 1 September 2026', jsonb_build_array(
     jsonb_build_object('a', a_bri, 'd', 2600000000),
     jsonb_build_object('a', a_kas, 'd', 5000000),
-    jsonb_build_object('a', demo_acc(c,'1-1400'), 'd', 900000000,  'p', (SELECT id FROM projects WHERE code='KDL')),
-    jsonb_build_object('a', demo_acc(c,'1-1400'), 'd', 1100000000, 'p', (SELECT id FROM projects WHERE code='TSR')),
+    jsonb_build_object('a', demo_acc(c,'1-1400'), 'd', 900000000,  'p', (SELECT id FROM projects WHERE code='EMT')),
+    jsonb_build_object('a', demo_acc(c,'1-1400'), 'd', 1100000000, 'p', (SELECT id FROM projects WHERE code='PJM')),
     jsonb_build_object('a', demo_acc(c,'3-1000'), 'k', 4605000000)));
 
   -- Semua peristiwa diposting, urut tanggal
@@ -460,7 +460,7 @@ BEGIN
       ELSE
         share := 1.0 / (SELECT count(*) FROM units WHERE project_id = r.project_id);
       END IF;
-      land := round(CASE WHEN r.pcode = 'KDL' THEN 900000000 ELSE 1100000000 END * share, 0);
+      land := round(CASE WHEN r.pcode = 'EMT' THEN 900000000 ELSE 1100000000 END * share, 0);
       shared := round(shared * share, 0);
       PERFORM demo_journal(c, r.handover_date, 'serah_terima', r.id, 'Serah terima ' || r.unit_no || ' (' || r.doc_no || ')',
         jsonb_build_array(

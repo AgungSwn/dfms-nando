@@ -23,9 +23,10 @@ export default async function Tampilan() {
                 <i className="tp-nav" />
               </div>
               <div className="tp-main">
+                <div className="tp-head" />
                 <div className="tp-stats">
-                  <div className="tp-stat"><span>Saldo kas</span><b>Rp2,32 M</b></div>
-                  <div className="tp-stat"><span>Piutang</span><b className="tp-warn">Rp6,12 M</b></div>
+                  <div className="tp-stat"><span>Saldo kas</span><b>2,32 M</b></div>
+                  <div className="tp-stat"><span>Piutang</span><b className="tp-warn">6,12 M</b></div>
                 </div>
                 <div className="tp-card">
                   <div className="tp-bars">
