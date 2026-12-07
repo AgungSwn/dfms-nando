@@ -110,9 +110,9 @@ export default async function Penjualan({ searchParams }) {
           <span className="small muted">Klik kavling untuk membuka kartu kavling</span>
         </div>
         <div className="legend-inline">
-          <span><i className="sw" style={{ background: '#f8fafc' }} />Tersedia</span>
-          <span><i className="sw" style={{ background: 'var(--accent-soft)' }} />Terjual (persen = sudah dibayar)</span>
-          <span><i className="sw" style={{ background: 'var(--good-soft)' }} />Serah terima</span>
+          <span><i className="sw u-tersedia" />Tersedia</span>
+          <span><i className="sw u-terjual" />Terjual (persen = sudah dibayar)</span>
+          <span><i className="sw u-serah_terima" />Serah terima</span>
         </div>
         <div className="unit-grid">
           {units.map((u) => {

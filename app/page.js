@@ -74,8 +74,8 @@ export default async function Dashboard({ searchParams }) {
             <div className="card-head">
               <h2>Penerimaan dan pengeluaran per bulan</h2>
               <div className="legend">
-                <span><i style={{ background: 'var(--good)' }} />Penerimaan</span>
-                <span><i style={{ background: '#e07a5f' }} />Pengeluaran</span>
+                <span><i className="in" />Penerimaan</span>
+                <span><i className="out" />Pengeluaran</span>
               </div>
             </div>
             <div className="bars">

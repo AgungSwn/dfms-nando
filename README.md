@@ -1,4 +1,4 @@
-# DFMS — Developer Finance Management System (demo Fase 1)
+# Kediri Land — Sistem Keuangan Developer (DFMS demo Fase 1)
 
 Aplikasi keuangan untuk developer perumahan: kas-bank, penjualan dan penerimaan per kavling,
 pengeluaran per proyek/kavling, jurnal double-entry, dan laporan. Versi ini adalah **demo penawaran**

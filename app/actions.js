@@ -5,7 +5,8 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { q, one, getCompany, isUuid } from '@/lib/db';
 import { ROLES, can } from '@/lib/roles';
-import { getRole, ROLE_COOKIE } from '@/lib/session';
+import { getRole, ROLE_COOKIE, THEME_COOKIE } from '@/lib/session';
+import { isTheme } from '@/lib/themes';
 
 function back(formData, fallback) {
   const b = String(formData.get('back') || '');
@@ -38,6 +39,16 @@ export async function setRole(formData) {
   }
   revalidatePath('/', 'layout');
   redirect(back(formData, '/'));
+}
+
+export async function setTheme(formData) {
+  const theme = String(formData.get('theme') || '');
+  if (isTheme(theme)) {
+    const store = await cookies();
+    store.set(THEME_COOKIE, theme, { path: '/', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' });
+  }
+  revalidatePath('/', 'layout');
+  redirect(back(formData, '/tampilan'));
 }
 
 export async function approveExpense(formData) {

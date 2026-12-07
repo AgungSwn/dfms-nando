@@ -10,6 +10,7 @@ const ICONS = {
   '/pengeluaran': 'M12 3v18M17 7H9.5a3 3 0 000 6h5a3 3 0 010 6H6',
   '/jurnal': 'M6 3h11l3 3v15H6zM9 9h8M9 13h8M9 17h5',
   '/laporan': 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+  '/tampilan': 'M12 3a9 9 0 100 18c1.1 0 1.6-.8 1.6-1.6 0-1.3-1.1-1.6-1.1-2.7 0-.9.7-1.6 1.6-1.6H17a4 4 0 004-4c0-4.4-4-8.1-9-8.1zM7.5 12h.01M9.5 7.5h.01M14.5 7.5h.01',
 };
 
 export default function Nav({ items }) {

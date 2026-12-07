@@ -2,7 +2,7 @@
   "name": "dfms-nando",
   "version": "0.1.0",
   "private": true,
-  "description": "DFMS — Developer Finance Management System (demo Fase 1)",
+  "description": "Kediri Land — sistem keuangan developer perumahan (DFMS demo Fase 1)",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
