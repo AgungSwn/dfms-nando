@@ -1,0 +1,20 @@
+{
+  "name": "dfms-nando",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DFMS — Developer Finance Management System (demo Fase 1)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0",
+    "next": "^15.5.7",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
