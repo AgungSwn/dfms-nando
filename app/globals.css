@@ -443,6 +443,52 @@ details.form-panel .form-body { padding: 16px 22px 18px; }
 .check-ok { color: var(--good); font-weight: 600; }
 .check-bad { color: var(--bad); font-weight: 600; }
 
+
+/* Pengguna & keluar */
+.user-box { display: flex; align-items: center; gap: 10px; }
+.avatar {
+  width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
+  background: var(--head-line); color: #1a1917; font-weight: 600; font-size: 12.5px; letter-spacing: 0.02em;
+}
+.user-text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.user-name { font-weight: 600; font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 170px; }
+.user-role { font-size: 11px; opacity: 0.75; }
+.logout-btn {
+  display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: 12px; font-weight: 500; cursor: pointer;
+  border-radius: 999px; padding: 6px 12px; background: rgba(255, 255, 255, 0.1); color: inherit; border: 1px solid rgba(255, 255, 255, 0.24);
+}
+.logout-btn:hover { background: rgba(255, 255, 255, 0.18); }
+.user-box.in-topbar { color: var(--head-ink); padding-left: 14px; border-left: 1px solid rgba(255, 255, 255, 0.18); }
+.user-box.in-drawer { color: var(--side-ink); }
+.user-box.in-drawer .user-text { flex: 1; }
+.user-box.in-drawer .logout-btn { background: transparent; border-color: var(--side-line); }
+.user-box.in-drawer .logout-btn:hover { background: var(--side-hover); }
+
+/* Halaman login */
+.login-page { min-height: 100vh; min-height: 100dvh; display: grid; grid-template-columns: 1.05fr 1fr; background: var(--bg); }
+.login-brand { background: var(--head-bg); color: var(--head-ink); display: flex; align-items: center; justify-content: center; padding: 48px; position: relative; overflow: hidden; }
+.login-brand::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--head-line); }
+.login-brand-inner { max-width: 420px; text-align: center; }
+.login-logo { width: 132px; height: 132px; background-color: var(--head-ink); }
+.login-wordmark { margin-top: 22px; font-size: 30px; letter-spacing: 0.22em; font-weight: 400; }
+.login-wordmark b { font-weight: 700; }
+.login-tagline { margin-top: 6px; font-size: 11.5px; letter-spacing: 0.32em; color: var(--head-muted); }
+.login-pitch { margin: 28px auto 0; color: var(--head-muted); font-size: 13.5px; line-height: 1.7; max-width: 360px; }
+.login-panel { display: flex; align-items: center; justify-content: center; padding: 40px 24px; }
+.login-card { width: 100%; max-width: 420px; }
+.login-card h1 { font-size: 26px; }
+.login-card > .muted { margin: 4px 0 20px; }
+.login-form { display: flex; flex-direction: column; gap: 14px; }
+.login-form input { padding: 11px 13px; }
+.login-submit { justify-content: center; padding: 11px 16px; font-size: 14px; margin-top: 4px; }
+.demo-accounts { margin-top: 28px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+.demo-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 16px; background: var(--surface-2); border-bottom: 1px solid var(--line); font-weight: 600; flex-wrap: wrap; }
+.demo-head code { font-size: 12px; background: var(--accent-soft); color: var(--accent-text); padding: 1px 6px; border-radius: 5px; }
+.demo-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid var(--line-2); }
+.demo-row:last-child { border-bottom: none; }
+.demo-info { display: flex; flex-direction: column; min-width: 0; }
+.demo-info b { font-size: 13px; }
+
 /* Tampilan: pilihan tema */
 .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
 .theme-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
@@ -559,6 +605,14 @@ details.form-panel .form-body { padding: 16px 22px 18px; }
   .journal { overflow-x: auto; }
 
   .theme-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .login-page { grid-template-columns: minmax(0, 1fr); }
+  .login-brand { padding: calc(28px + env(safe-area-inset-top)) 20px 26px; }
+  .login-logo { width: 72px; height: 72px; }
+  .login-wordmark { margin-top: 12px; font-size: 22px; }
+  .login-pitch { display: none; }
+  .login-panel { padding: 24px 16px 40px; align-items: flex-start; }
+  .user-box.in-drawer { padding: 4px 0 6px; }
+
   .progress { min-width: 90px; }
 }
 

@@ -5,12 +5,13 @@ import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { q, one, getCompany, isUuid } from '@/lib/db';
 import { ROLES, can } from '@/lib/roles';
-import { getRole, ROLE_COOKIE, THEME_COOKIE } from '@/lib/session';
+import { THEME_COOKIE } from '@/lib/session';
 import { isTheme } from '@/lib/themes';
+import { getUser, verifyPassword, signSession, SESSION_COOKIE, SESSION_MAX_AGE } from '@/lib/auth';
 
 function back(formData, fallback) {
   const b = String(formData.get('back') || '');
-  return b.startsWith('/') ? b : fallback;
+  return b.startsWith('/') && !b.startsWith('//') ? b : fallback;
 }
 
 function withMsg(path, msg, kind = 'ok') {
@@ -23,22 +24,56 @@ function cleanError(e) {
   return m.replace(/^error:\s*/i, '').split('\n')[0].slice(0, 200);
 }
 
+// Pengguna yang sedang masuk + cek hak akses untuk aksi.
 async function actor(action) {
-  const role = await getRole();
-  if (!can(role, action)) {
-    throw new Error(`Peran ${ROLES[role].label} tidak berwenang untuk aksi ini`);
+  const user = await getUser();
+  if (!user) throw new Error('Sesi berakhir. Silakan masuk lagi.');
+  if (!can(user.role, action)) {
+    throw new Error(`Peran ${ROLES[user.role]?.label || user.role} tidak berwenang untuk aksi ini`);
   }
-  return { role, user: ROLES[role].user };
+  return { role: user.role, user: user.id };
 }
 
-export async function setRole(formData) {
-  const role = String(formData.get('role') || '');
-  if (ROLES[role]) {
-    const store = await cookies();
-    store.set(ROLE_COOKIE, role, { path: '/', maxAge: 60 * 60 * 24 * 30, sameSite: 'lax' });
+export async function login(formData) {
+  const email = String(formData.get('email') || '').trim().toLowerCase();
+  const password = String(formData.get('password') || '');
+  let ok = false;
+  let err = 'Email atau kata sandi salah.';
+  try {
+    if (email && password) {
+      const u = await one(
+        `SELECT u.id, u.password_hash FROM app_users u
+           JOIN company_members m ON m.user_id = u.id AND m.is_active
+          WHERE lower(u.email) = $1 AND u.is_active LIMIT 1`,
+        [email],
+      );
+      if (u && verifyPassword(password, u.password_hash)) {
+        const store = await cookies();
+        store.set(SESSION_COOKIE, signSession(u.id), {
+          httpOnly: true,
+          secure: process.env.NODE_ENV === 'production',
+          sameSite: 'lax',
+          path: '/',
+          maxAge: SESSION_MAX_AGE,
+        });
+        ok = true;
+      }
+    } else {
+      err = 'Isi email dan kata sandi.';
+    }
+  } catch (e) {
+    err = cleanError(e);
   }
+  if (!ok) redirect(`/login?err=${encodeURIComponent(err)}&email=${encodeURIComponent(email)}`);
   revalidatePath('/', 'layout');
-  redirect(back(formData, '/'));
+  redirect('/');
+}
+
+export async function logout() {
+  const store = await cookies();
+  store.delete(SESSION_COOKIE);
+  revalidatePath('/', 'layout');
+  redirect('/login');
 }
 
 export async function setTheme(formData) {
